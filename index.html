@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OME-FINANCE | Cyber-Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@300;500;700&display=swap" rel="stylesheet">
+    
+    <style>
+        body {
+            background-color: #050505;
+            color: #e0e0e0;
+            font-family: 'Rajdhani', sans-serif;
+            overflow-x: hidden;
+        }
+        .cyber-card {
+            background: rgba(20, 20, 20, 0.9);
+            border: 1px solid #00fbff;
+            box-shadow: 0 0 10px rgba(0, 251, 255, 0.1);
+            transition: all 0.3s ease;
+        }
+        .cyber-card:hover {
+            box-shadow: 0 0 20px rgba(255, 0, 255, 0.4);
+            border-color: #ff00ff;
+        }
+        .neon-text {
+            text-shadow: 0 0 10px #00fbff;
+            font-family: 'Orbitron', sans-serif;
+        }
+        /* Animación para el resultado */
+        .glow-result {
+            animation: glow 1.5s infinite alternate;
+        }
+        @keyframes glow {
+            from { text-shadow: 0 0 5px #fff, 0 0 10px #ff00ff; }
+            to { text-shadow: 0 0 10px #fff, 0 0 20px #00fbff; }
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+
+    <nav class="border-b border-cyan-500 bg-black p-4 flex justify-between items-center sticky top-0 z-50">
+        <h1 class="neon-text text-xl md:text-2xl tracking-tighter">OME-FINANCE v1.0</h1>
+        <div class="flex items-center gap-4">
+            <span class="hidden md:block text-cyan-400 font-bold tracking-widest uppercase text-xs">Access Granted: Omeleiky</span>
+            <div class="relative group">
+                <img src="https://via.placeholder.com/40/00fbff/000000?text=OM" alt="Perfil" 
+                     class="w-10 h-10 rounded-full border-2 border-magenta-500 cursor-pointer hover:scale-110 transition shadow-[0_0_10px_#ff00ff]" 
+                     onclick="toggleModal()">
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-7xl mx-auto p-6">
+        
+        <section class="cyber-card rounded-xl p-8 mb-10 relative overflow-hidden">
+            <div class="absolute top-0 left-0 w-1 h-full bg-magenta-500"></div>
+            <h2 id="resultDisplay" class="text-2xl mb-6 text-magenta-500 font-bold uppercase tracking-widest">Calculador Maestro</h2>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-end">
+                <div>
+                    <label class="block mb-2 text-cyan-300 text-xs uppercase font-bold">Monto (DOP)</label>
+                    <input type="number" id="amount" class="w-full bg-black border border-cyan-900 p-3 rounded text-white focus:border-magenta-500 outline-none transition-all" placeholder="0.00">
+                </div>
+                <div>
+                    <label class="block mb-2 text-cyan-300 text-xs uppercase font-bold">Convertir a</label>
+                    <select id="targetCurrency" class="w-full bg-black border border-cyan-900 p-3 rounded text-white outline-none focus:border-cyan-400 cursor-pointer">
+                        </select>
+                </div>
+                <button id="calcBtn" class="bg-cyan-600 hover:bg-magenta-600 text-black font-bold p-3 rounded transition-all uppercase tracking-widest shadow-[0_0_15px_rgba(0,251,255,0.4)]">
+                    Ejecutar Conversión
+                </button>
+            </div>
+        </section>
+
+        <h3 class="text-cyan-400 mb-4 font-bold uppercase text-sm tracking-[0.3em]">Market Overview / Live Rates</h3>
+        <div class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 gap-4 mb-10" id="currencyGrid">
+            </div>
+
+        <section class="cyber-card rounded-xl p-6">
+            <h2 class="text-xl mb-4 text-cyan-400 font-bold uppercase tracking-widest">Histórico 6 Meses (DOP vs USD)</h2>
+            <div id="chart"></div>
+        </section>
+    </main>
+
+    <div id="bioModal" class="fixed inset-0 bg-black/90 hidden flex items-center justify-center p-4 z-[100] backdrop-blur-sm">
+        <div class="cyber-card max-w-md w-full p-8 rounded-2xl relative border-2">
+            <button onclick="toggleModal()" class="absolute top-4 right-4 text-magenta-500 text-3xl hover:text-white transition">&times;</button>
+            <div class="text-center">
+                <img src="https://via.placeholder.com/120/ff00ff/ffffff?text=Omeleiky" class="w-24 h-24 rounded-full mx-auto border-4 border-cyan-500 mb-4 shadow-[0_0_20px_#00fbff]">
+                <h3 class="text-2xl neon-text mb-2">Omeleiky</h3>
+                <p class="text-cyan-400 mb-6 text-sm uppercase tracking-widest">Systems Engineering Student</p>
+                
+                <div class="space-y-4 text-left bg-black/50 p-4 rounded-lg border border-cyan-900/50 mb-6">
+                    <p class="text-xs text-gray-400"><span class="text-magenta-500 font-bold">BIO:</span> Especialista en interfaces futuristas y arquitectura de datos financieros.</p>
+                    <p class="text-xs text-gray-400"><span class="text-magenta-500 font-bold">STACK:</span> HTML5, Tailwind CSS, JavaScript (ES6), ApexCharts, REST APIs.</p>
+                </div>
+
+                <div class="flex justify-around pt-4">
+                    <a href="#" class="text-cyan-400 hover:text-magenta-500 transition-colors uppercase text-xs font-bold tracking-widest">GitHub</a>
+                    <a href="#" class="text-cyan-400 hover:text-magenta-500 transition-colors uppercase text-xs font-bold tracking-widest">LinkedIn</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para abrir/cerrar modal
+        function toggleModal() {
+            const modal = document.getElementById('bioModal');
+            modal.classList.toggle('hidden');
+        }
+
+        // Gráfico inicializado aquí para asegurar que cargue
+        window.onload = function() {
+            var options = {
+                series: [{ name: 'Tasa DOP', data: [56.2, 56.5, 57.1, 58.2, 58.0, 59.1] }],
+                chart: { 
+                    height: 350, 
+                    type: 'area', 
+                    toolbar: {show: false}, 
+                    fontFamily: 'Rajdhani',
+                    animations: { enabled: true, easing: 'easeinout', speed: 800 }
+                },
+                colors: ['#00fbff'],
+                fill: { type: 'gradient', gradient: { shadeIntensity: 1, opacityFrom: 0.5, opacityTo: 0.1 } },
+                theme: { mode: 'dark' },
+                stroke: { curve: 'smooth', width: 3 },
+                grid: { borderColor: '#1a1a1a' },
+                xaxis: { categories: ['Nov', 'Dic', 'Ene', 'Feb', 'Mar', 'Abr'] }
+            };
+            var chart = new ApexCharts(document.querySelector("#chart"), options);
+            chart.render();
+        };
+    </script>
+    <script src="app.js"></script>
+</body>
+</html>
